@@ -1,0 +1,1972 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>MY ROOM EXPENSE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --bg:#f6f7f9;
+  --panel:#ffffff;
+  --gold:#b88a2e;
+  --pale:#2b2110;
+  --muted:#64748b;
+  --green:#059669;
+  --red:#e11d48;
+  --border:#e5e7eb;
+  --shadow:0 8px 24px rgba(15,23,42,0.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:radial-gradient(circle at 50% 0%,#fffdf5 0%,#f4f5f7 55%);
+  background-attachment:fixed;
+  color:#1e293b;
+  font:14.5px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  line-height:1.45;
+}
+header{
+  padding:20px 16px 18px;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid #ece7db;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.brand{
+  max-width:720px;
+  margin:auto;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  background:linear-gradient(90deg,#9c721f,#c89d42);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.sub{
+  max-width:720px;
+  margin:3px auto 0;
+  font-size:10.5px;
+  letter-spacing:2.2px;
+  color:#7c6f57;
+  font-weight:600;
+}
+main{max-width:720px;margin:auto;padding:16px 14px 36px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.metric{
+  background:linear-gradient(145deg,#ffffff,#faf8f2);
+  border:1px solid #e7decb;
+  border-radius:18px;
+  padding:16px 14px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.metric::after{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(184,138,46,0.75),transparent);
+}
+.metric small{
+  display:block;
+  color:#6b7280;
+  font-size:10.5px;
+  letter-spacing:1px;
+  font-weight:600;
+  margin-bottom:6px;
+}
+.metric strong{font-size:23px;font-weight:800;color:#111827;letter-spacing:0.3px}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:16px;
+  margin:10px 0 14px;
+  box-shadow:var(--shadow);
+}
+h2{
+  font-size:15.5px;
+  font-weight:700;
+  color:#111827;
+  margin:22px 0 9px;
+  letter-spacing:0.3px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+input,select{
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #d1d5db;
+  border-radius:12px;
+  background:#ffffff;
+  color:#111827;
+  font-size:14.5px;
+  outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+input:focus,select:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(184,138,46,0.16);
+}
+label{
+  display:block;
+  color:#475569;
+  font-size:11.5px;
+  font-weight:600;
+  margin:12px 0 5px;
+  letter-spacing:0.3px;
+}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{
+  border:0;
+  border-radius:12px;
+  padding:12px 14px;
+  font-weight:700;
+  font-size:13.5px;
+  cursor:pointer;
+  transition:transform 0.12s,opacity 0.15s,background 0.2s;
+}
+button:active{transform:scale(0.98)}
+.primary{
+  width:100%;
+  margin-top:14px;
+  background:linear-gradient(135deg,#b88a2e,#d6ad53);
+  color:#ffffff;
+  box-shadow:0 4px 14px rgba(184,138,46,0.28);
+}
+.secondary{
+  background:#f8f5ee;
+  color:#7a5a18;
+  border:1px solid #e2d5b7;
+  margin-top:10px;
+}
+.danger{
+  background:#fff1f2;
+  color:#be123c;
+  border:1px solid #fecdd3;
+}
+.nav-tabs{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+  margin:14px 0 18px;
+  padding:5px;
+  background:#ffffff;
+  border:1px solid #e5e7eb;
+  border-radius:15px;
+  box-shadow:var(--shadow);
+}
+.nav-tabs button{
+  background:transparent;
+  color:#0f172a;
+  border:0;
+  border-radius:12px;
+  padding:15px 4px;
+  font-size:15px;
+  font-weight:900;
+  letter-spacing:0.25px;
+  -webkit-text-stroke:0.35px currentColor;
+  white-space:nowrap;
+  text-align:center;
+}
+.nav-tabs button:hover,.nav-tabs button.active{
+  background:linear-gradient(135deg,#b88a2e,#d6ad53);
+  color:#ffffff;
+}
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:nowrap;
+  margin:10px 0 14px;
+}
+.tabs button{
+  flex:1;
+  background:#ffffff;
+  color:#475569;
+  border:1px solid #e2e8f0;
+  white-space:nowrap;
+  border-radius:11px;
+}
+.friend{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid #f1f5f9;
+  padding:13px 4px;
+  cursor:pointer;
+  transition:background 0.15s;
+  border-radius:8px;
+}
+.friend:hover{background:#faf8f2}
+.friend .fname{font-weight:600;color:#1e293b;text-decoration:none}
+.friend:last-child{border:0}
+.positive{color:var(--green)}
+.negative{color:var(--red)}
+.entry{
+  border-bottom:1px solid #f1f5f9;
+  padding:12px 2px;
+}
+.entry:last-child{border:0}
+.entrytop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.muted{color:var(--muted);font-size:12px}
+.hidden{display:none !important}
+.tag{
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  border:1px solid #e2c98d;
+  background:#fdf8ec;
+  padding:2px 7px;
+  border-radius:999px;
+  color:#8f691b;
+}
+footer{
+  text-align:center;
+  color:#64748b;
+  padding:26px 12px 10px;
+  font-size:11.5px;
+  line-height:1.7;
+  border-top:1px solid #e5e7eb;
+  margin-top:24px;
+}
+.statement-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.statement-col{min-width:0;border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0}
+.statement-col h2{margin-top:4px}
+#pinOverlay{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at 50% 25%,#fffdf5,#eef0f4 70%);
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.pin-box{
+  width:100%;
+  max-width:340px;
+  background:#ffffff;
+  border:1px solid #e5e7eb;
+  border-radius:22px;
+  padding:28px 22px;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(15,23,42,0.12);
+}
+.pin-box h2{justify-content:center;margin:0 0 6px}
+.pin-box input{text-align:center;font-size:24px;letter-spacing:10px;margin-top:14px}
+.pin-err{color:var(--red);font-size:12px;margin-top:8px;min-height:16px}
+@media(max-width:520px){.statement-grid{grid-template-columns:1fr}}
+@media(max-width:440px){
+  .row{grid-template-columns:1fr}
+  .metric strong{font-size:20px}
+  .nav-tabs button{font-size:13.5px;padding:14px 2px;font-weight:900;-webkit-text-stroke:0.3px currentColor}
+}
+
+/* Smooth App Animations */
+@keyframes fadeSlideUp {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes floatPulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+section:not(.hidden) {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#topCards:not(.hidden), #mainNav:not(.hidden) {
+  animation: fadeSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.metric {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.metric:hover, .metric:active {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(184, 138, 46, 0.14);
+}
+.metric::after {
+  background: linear-gradient(90deg, transparent, rgba(184,138,46,0.9), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3.5s linear infinite;
+}
+.panel {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.friend {
+  transition: transform 0.18s ease, background 0.18s ease, padding-left 0.18s ease;
+}
+.friend:hover {
+  transform: translateX(3px);
+  background: #faf8f2;
+}
+.friend:active {
+  transform: scale(0.985);
+}
+.entry {
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+button {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+}
+button:active {
+  transform: scale(0.94);
+}
+.primary:hover {
+  box-shadow: 0 6px 18px rgba(184, 138, 46, 0.38);
+  transform: translateY(-1px);
+}
+#pinOverlay .pin-box {
+  animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#settingsMenu .friend span.muted {
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+#settingsMenu .friend:hover span.muted {
+  transform: translateX(4px);
+  color: var(--gold);
+}
+#upiDisplay img {
+  animation: popIn 0.4s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Option-related colors for Main Navigation Tabs */
+#mainNav button:nth-child(1) {
+  color: #b88a2e;
+  background: rgba(184, 138, 46, 0.10);
+}
+#mainNav button:nth-child(1):hover, #mainNav button:nth-child(1).active {
+  background: linear-gradient(135deg, #b88a2e, #d6ad53);
+  color: #ffffff;
+}
+
+#mainNav button:nth-child(2) {
+  color: #059669;
+  background: rgba(5, 150, 105, 0.10);
+}
+#mainNav button:nth-child(2):hover, #mainNav button:nth-child(2).active {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+}
+
+#mainNav button:nth-child(3) {
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.10);
+}
+#mainNav button:nth-child(3):hover, #mainNav button:nth-child(3).active {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+}
+
+/* Option-related accent colors for Settings Menu rows */
+#settingsMenu .friend:nth-child(1) .fname { color: #0284c7; }
+#settingsMenu .friend:nth-child(2) .fname { color: #d97706; }
+#settingsMenu .friend:nth-child(3) .fname { color: #059669; }
+#settingsMenu .friend:nth-child(4) .fname { color: #dc2626; }
+#settingsMenu .friend:nth-child(5) .fname { color: #2563eb; }
+#settingsMenu .friend:nth-child(6) .fname { color: #7c3aed; }
+
+
+/* Header hamburger button & Settings drawer/page */
+.header-inner {
+  max-width: 720px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.menu-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  background: #fdf8ec;
+  border: 1px solid #e2c98d;
+  color: #7c3aed;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  flex-shrink: 0;
+}
+.menu-btn:hover {
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+  color: #ffffff;
+  border-color: #7c3aed;
+}
+
+
+.entry { cursor: pointer; }
+.entry-actions { display: none; gap: 8px; margin-top: 8px; }
+.entry.open .entry-actions { display: flex; }
+.entry-hint { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+.entry.open .entry-hint { display: none; }
+
+
+
+#authOverlay{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at 50% 25%,#fffdf5,#eef0f4 70%);
+  z-index:10000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.auth-box{
+  width:100%;
+  max-width:360px;
+  background:#ffffff;
+  border:1px solid #e5e7eb;
+  border-radius:22px;
+  padding:26px 22px;
+  box-shadow:0 20px 50px rgba(15,23,42,0.12);
+  animation:popIn 0.35s cubic-bezier(0.22,1,0.36,1) both;
+}
+.auth-box h2{justify-content:center;margin:0 0 6px;font-size:19px}
+.auth-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin:14px 0 10px;
+  padding:4px;
+  background:#f6f7f9;
+  border-radius:12px;
+}
+.auth-tabs button{
+  padding:10px 8px;
+  font-size:13px;
+  border-radius:9px;
+  background:transparent;
+  color:#475569;
+}
+.auth-tabs button.active{
+  background:linear-gradient(135deg,#b88a2e,#d6ad53);
+  color:#ffffff;
+}
+.auth-err{color:var(--red);font-size:12px;margin-top:8px;min-height:16px;text-align:center}
+
+</style>
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22MY%20ROOM%20EXPENSE%22%2C%22short_name%22%3A%22RoomExpense%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%23b88a2e%22%7D">
+
+</head>
+<body>
+
+<div id="authOverlay" class="hidden">
+  <div class="auth-box">
+    <div style="text-align:center;font-size:28px;margin-bottom:4px">✦</div>
+    <h2>MY ROOM EXPENSE</h2>
+    <div class="muted" style="text-align:center">Login ya Naya Account Banayein</div>
+    <div class="auth-tabs">
+      <button id="authTabLogin" class="active" type="button" onclick="switchAuthTab('login')">Login</button>
+      <button id="authTabCreate" type="button" onclick="switchAuthTab('create')">Create Account</button>
+    </div>
+    <div id="authLoginForm">
+      <label style="margin-top:8px">Username / Login ID</label>
+      <input id="loginUser" placeholder="Enter your username" autocomplete="username">
+      <label>Password</label>
+      <input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')handleLogin()">
+      <div class="auth-err" id="loginErr"></div>
+      <button class="primary" type="button" onclick="handleLogin()">Login</button>
+    </div>
+    <div id="authCreateForm" class="hidden">
+      <label style="margin-top:8px">Full Name</label>
+      <input id="regName" placeholder="e.g. Mehebur Rahman">
+      <label>Username / Login ID</label>
+      <input id="regUser" placeholder="e.g. mehebur" autocomplete="username">
+      <label>Password</label>
+      <input id="regPass" type="password" placeholder="Min 4 characters" autocomplete="new-password" onkeydown="if(event.key==='Enter')handleCreateAccount()">
+      <div class="auth-err" id="regErr"></div>
+      <button class="primary" type="button" onclick="handleCreateAccount()">Create Account &amp; Login</button>
+    </div>
+    <div class="muted" style="text-align:center;margin-top:12px;font-size:11px">
+      Ek baar login karne ke baad automatic logout nahi hoga jab tak aap khud Log Out na dabayein.
+    </div>
+  </div>
+</div>
+
+
+
+<div id="pinOverlay" class="hidden">
+  <div class="pin-box">
+    <div style="font-size:28px;margin-bottom:6px">🔒</div>
+    <h2>MY ROOM EXPENSE</h2>
+    <div class="muted">Enter your 4-digit PIN to unlock</div>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter')unlockApp()">
+    <div class="pin-err" id="pinError"></div>
+    <button class="primary" onclick="unlockApp()">Unlock</button>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="brand" style="margin:0">✦ MY ROOM EXPENSE</div>
+      <div class="sub" style="margin:5px 0 0">SHARED ROOM • SIMPLE MONEY TRACKER</div>
+    </div>
+    <button id="menuToggleBtn" class="menu-btn" title="Settings Menu" aria-label="Open Settings" onclick="tab('appSettings')">☰</button>
+  </div>
+</header>
+<main>
+  <div id="topCards" class="cards">
+    <div class="metric"><small>MAIN FUND BALANCE</small><strong id="fund">₹0</strong></div>
+    <div class="metric"><small>TOTAL RATION / ROOM EXPENSE</small><strong id="spent">₹0</strong></div>
+  </div>
+  <div id="mainNav" class="nav-tabs" style="grid-template-columns:repeat(3,1fr)">
+    <button onclick="tab('dashboard')">Dashboard</button>
+    <button onclick="tab('add')">Add Entry</button>
+    <button onclick="tab('settings')">Friends</button>
+  </div>
+
+
+  <section id="dashboard">
+    <div id="pendingBox" class="panel hidden" style="border-color:#e2c98d;background:#fdf8ec">
+      <div class="entrytop" style="align-items:center">
+        <b style="color:var(--pale)">⏳ Pending Approvals (<span id="pendingCount">0</span>)</b>
+        <span class="tag">Approval Required</span>
+      </div>
+      <div id="pendingList" style="margin-top:8px"></div>
+    </div>
+    <h2>Friends' Balance</h2>
+    <div class="panel" id="balances"></div>
+    <p class="muted">Plus = paid extra / credit. Minus = share still to pay. Shared expenses are split equally among all added friends.</p>
+    <h2>Pay / Deposit via UPI &amp; QR</h2>
+    <div class="panel" id="upiPanel" style="text-align:center">
+      <div id="upiDisplay"></div>
+    </div>
+  </section>
+
+  <section id="add" class="hidden">
+    <button class="secondary" onclick="tab('dashboard')">← Back</button>
+    <h2>Add Entry</h2>
+    <div class="tabs" style="margin:8px 0 14px">
+      <button id="addCostTab" onclick="entryMode('cost')">＋ Cost</button>
+      <button id="addDepositTab" onclick="entryMode('deposit')">＋ Who Deposited</button>
+    </div>
+    <div id="depositForm" class="panel hidden">
+      <h2 style="margin-top:0">Add Money to Main Fund</h2>
+      <label>Who deposited?</label><select id="depositFriend"></select>
+      <label>Amount (₹)</label><input id="depositAmount" type="number" min="1" step="0.01" placeholder="e.g. 500">
+      <label>Date (DD-MM-YY)</label><input id="depositDate" type="date" lang="en-GB">
+      <button class="primary" onclick="addDeposit()">Add Deposit</button>
+    </div>
+    <div id="costForm" class="panel">
+      <h2 style="margin-top:0">Add Ration / Room Expense</h2>
+      <label>What was purchased?</label><input id="item" placeholder="Rice, oil, vegetables...">
+      <label>Amount (₹)</label><input id="expenseAmount" type="number" min="1" step="0.01" placeholder="e.g. 350">
+      <label>Paid By</label><select id="paidBy"><option value="fund">Main Fund</option></select>
+      <label>Date (DD-MM-YY)</label><input id="expenseDate" type="date" lang="en-GB">
+      <button class="primary" onclick="addExpense()">Save Expense</button>
+    </div>
+    <div id="addEntryHistoryWrap" style="margin-top:16px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 9px">
+        <h2 style="margin:0" id="addEntryHistoryTitle">Recent Cost History</h2>
+        <b id="addEntryHistoryTotal" style="color:var(--pale);font-size:13px"></b>
+      </div>
+      <div class="panel" id="addEntryHistoryList"></div>
+    </div>
+  </section>
+
+  <section id="history" class="hidden">
+    <button class="secondary" onclick="tab('appSettings')">← Back to Settings</button>
+    <h2>Statement (Monthly &amp; Custom Days)</h2>
+    <div class="panel">
+      <label style="margin-top:0">Statement Mode</label>
+      <select id="statementMode" onchange="toggleStatementMode()">
+        <option value="monthly">Monthly Statement</option>
+        <option value="custom">Custom Days Statement (e.g. 5 Days)</option>
+      </select>
+      <div id="monthlyStmtControls">
+        <label>Select month</label><input id="statementMonth" type="month">
+      </div>
+      <div id="customStmtControls" class="hidden">
+        <div class="row">
+          <div><label>From Date</label><input id="rangeFromDate" type="date" lang="en-GB"></div>
+          <div><label>To Date</label><input id="rangeToDate" type="date" lang="en-GB"></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="secondary" style="width:100%;margin-top:0" onclick="setLastNDays(5)">Last 5 Days</button>
+          <button class="secondary" style="width:100%;margin-top:0" onclick="setLastNDays(7)">Last 7 Days</button>
+        </div>
+      </div>
+      <button class="primary" onclick="downloadSelectedPDF()">⬇ Download Statement PDF</button>
+      <button class="secondary" style="width:100%" onclick="shareSelectedWhatsApp()">Share Statement</button>
+    </div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:23px 0 9px">
+      <h2 style="margin:0">Cost History</h2>
+      <b id="costHistoryTotalTop" style="color:var(--pale);font-size:14px">Total: ₹0</b>
+    </div>
+    <div class="panel" id="costHistoryList"></div>
+    <div class="panel" id="historyTotalCalcBox" style="border-color:#e2c98d;background:#fdf8ec"></div>
+    <h2>Deposit Fund History</h2>
+    <div class="panel" id="depositHistoryList"></div>
+  </section>
+
+  <section id="friendHistory" class="hidden">
+    <button class="secondary" onclick="tab('dashboard')">← Back</button>
+    <h2 id="friendTitle">Friend History</h2>
+    <div class="metric"><small>TOTAL DEPOSIT FUND</small><strong id="friendDeposits">₹0</strong></div>
+    <div id="friendPaidCard" class="hidden"></div>
+    <div id="friendBalanceCard" class="hidden"></div>
+    <h2>Money History</h2>
+    <div class="panel" id="friendHistoryList"></div>
+  </section>
+
+  <section id="settings" class="hidden">
+    <button class="secondary" onclick="tab('dashboard')">← Back</button>
+    <h2>Friends &amp; Members</h2>
+    <p class="muted">Add people whenever needed.</p>
+    <button class="secondary" onclick="showAddPerson('Person')">＋ Add Person</button>
+    <div id="addPersonForm" class="panel hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px">
+        <h2 style="margin:0" id="addPersonTitle">Add Person</h2>
+        <button class="secondary" style="margin:0;padding:6px 12px;font-size:12px" onclick="hideAddPerson()">← Back</button>
+      </div>
+      <label>Name</label><input id="newPersonName" maxlength="24" placeholder="Enter name">
+      <div class="row" style="margin-top:12px">
+        <button class="primary" style="margin-top:0" onclick="addPerson()">Add Person</button>
+        <button class="danger" onclick="hideAddPerson()">Cancel / Back</button>
+      </div>
+    </div>
+
+
+    <h2>All Members List</h2>
+    <div class="panel" id="membersListPanel"></div>
+
+
+  </section>
+
+
+  <section id="appSettings" class="hidden">
+    <button id="settingsBackBtn" class="secondary" onclick="tab('dashboard')">← Back</button>
+    <h2 id="settingsTitle">Settings</h2>
+    <div id="settingsMenu" class="panel" style="padding:4px 15px">
+      <div class="friend" onclick="openSettingPanel('setAdmin')"><span class="fname">🛡️ Admin Login</span><span class="muted">›</span></div>
+      <div class="friend" onclick="openSettingPanel('setNames')"><span class="fname">✏️ Name Edit &amp; Admin</span><span class="muted">›</span></div>
+      <div class="friend" onclick="openSettingPanel('setUpi')"><span class="fname">💳 UPI ID &amp; Bank QR Code</span><span class="muted">›</span></div>
+      <div class="friend" onclick="openSettingPanel('setPin')"><span class="fname">🔒 App PIN Lock</span><span class="muted">›</span></div>
+      <div class="friend" onclick="tab('history')"><span class="fname">📜 History &amp; Monthly Statement Download</span><span class="muted">›</span></div>
+      <div class="friend" onclick="openSettingPanel('setBackup')"><span class="fname">💾 Backup &amp; Restore</span><span class="muted">›</span></div>
+      <div class="friend" onclick="openSettingPanel('setSync')"><span class="fname">🔄 Live Room Sync (Firebase)</span><span class="muted">›</span></div>
+      <div class="friend" onclick="openSettingPanel('setAccount')"><span class="fname" style="color:#0f766e">👤 Account &amp; Log Out</span><span class="muted">›</span></div>
+      </div>
+
+
+    
+    <div id="setAccount" class="hidden">
+      <button class="secondary" onclick="closeSettingPanels()">← Back to Settings</button>
+      <h2>Account &amp; Login Session</h2>
+      <div class="panel">
+        <div id="loggedInUserInfo" style="margin-bottom:12px;font-size:14px"></div>
+        <p class="muted" style="margin-top:0">Aapka session is device par permanently saved hai. Browser band karne ya refresh karne par automatic logout nahi hoga.</p>
+        <button class="danger" style="width:100%" onclick="logoutAccount()">🚪 Log Out</button>
+      </div>
+    </div>
+
+    <div id="setSync" class="hidden">
+      <button class="secondary" onclick="closeSettingPanels()">← Back to Settings</button>
+      <h2>Live Room Sync (4 Friends)</h2>
+      <div class="panel">
+        <p class="muted" style="margin-top:0">Chaaron friends ke phone mein ek hi Room Code aur Firebase Realtime Database URL daalein taaki costing live sync ho.</p>
+        <label>Room Code (e.g. ROOM-402)</label>
+        <input id="syncRoomCode" placeholder="e.g. ROOM-402">
+        <label>Firebase Realtime DB URL (e.g. https://your-project-default-rtdb.firebaseio.com)</label>
+        <input id="syncDbUrl" placeholder="https://....firebaseio.com">
+        <label>Optional DB Secret / Auth Token (agar rules locked hon)</label>
+        <input id="syncDbAuth" placeholder="optional">
+        <div class="row" style="margin-top:10px">
+          <button class="primary" style="margin-top:0" onclick="saveSyncConfig()">Connect &amp; Sync Now</button>
+          <button class="danger" onclick="disableSync()">Disconnect</button>
+        </div>
+        <div id="syncStatusText" class="muted" style="margin-top:10px">Sync Mode: Offline (Local Only)</div>
+        <div id="chromeEnvNote" class="muted" style="margin-top:8px;padding:8px 10px;background:#faf6ec;border:1px solid #e5d8b8;border-radius:10px"></div>
+        <div class="muted" style="margin-top:10px;padding:10px 12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;line-height:1.6">
+          <b>Quick Setup for 4 Friends:</b><br>
+          1. Firebase Console mein ek free <b>Realtime Database</b> banayein (Test mode ya rules me <code>rooms/$roomId</code> allow).<br>
+          2. Upar <b>Room Code</b> (e.g. <code>ROOM-402</code>) aur <b>Database URL</b> (<code>https://...-default-rtdb.firebaseio.com</code>) daalein.<br>
+          3. Sabhi 4 phones mein is HTML file ko <b>https://</b> host (GitHub Pages / Netlify) par khol kar wahi Room Code se <b>Connect &amp; Sync Now</b> dabayein.
+        </div>
+      </div>
+    </div>
+
+        <div id="setAdmin" class="hidden">
+      <button class="secondary" onclick="closeSettingPanels()">← Back to Settings</button>
+      <h2>Admin Login</h2>
+      <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <span id="roleStatus" class="muted" style="font-size:13px">👤 Mode: <b>Member</b> (Entry par approval chahiye)</span>
+        <button id="adminToggleBtn" class="secondary" style="margin:0;padding:8px 12px;font-size:12px;white-space:nowrap" onclick="toggleAdminMode()">Admin Login</button>
+      </div>
+    </div>
+
+    <div id="setBackup" class="hidden">
+      <button class="secondary" onclick="closeSettingPanels()">← Back to Settings</button>
+      <h2>Backup &amp; Restore (JSON)</h2>
+      <div class="panel">
+        <p class="muted" style="margin-top:0">Apne data ka backup file save karein ya purane backup se wapas restore karein.</p>
+        <div class="row">
+          <button class="secondary" style="width:100%;margin-top:4px" onclick="exportBackup()">⬇ Export Backup (.json)</button>
+          <button class="secondary" style="width:100%;margin-top:4px" onclick="document.getElementById('importFile').click()">⬆ Restore Backup (.json)</button>
+        </div>
+        <input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
+      </div>
+      <h2>Clear / Reset Data</h2>
+      <div class="panel" style="border-color:#fecdd3;background:#fffafa">
+        <p class="muted" style="margin-top:0;color:#9f1239">Data delete karne se pehle upar se Backup (.json) zaroor save kar lein. Delete hone ke baad data wapas nahi aayega.</p>
+        <div class="row">
+          <button class="danger" style="width:100%;margin-top:4px" onclick="clearOnlyHistory()">🗑 Clear Only History</button>
+          <button class="danger" style="width:100%;margin-top:4px" onclick="resetAllData()">⚠️ Reset All App Data</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="setPin" class="hidden">
+      <button class="secondary" onclick="closeSettingPanels()">← Back to Settings</button>
+      <h2>App PIN Lock</h2>
+      <div class="panel">
+        <p class="muted" style="margin-top:0" id="pinStatusText">PIN lock abhi OFF hai.</p>
+        <label>Set / Change 4-digit PIN</label>
+        <input id="newPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN (e.g. 1234)">
+        <div class="row" style="margin-top:10px">
+          <button class="primary" style="margin-top:0" onclick="setAppPin()">Save / Enable PIN</button>
+          <button class="danger" onclick="removeAppPin()">Disable PIN</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="setUpi" class="hidden">
+      <button class="secondary" onclick="closeSettingPanels()">← Back to Settings</button>
+      <h2>UPI ID &amp; Bank QR Code</h2>
+      <div class="panel">
+        <p class="muted" style="margin-top:0">Dashboard par payment ke liye apna UPI ID aur QR Code image save karein.</p>
+        <label>UPI ID (e.g. name@ybl, 9876543210@paytm)</label>
+        <input id="upiIdInput" placeholder="e.g. yourname@upi">
+        <label>Upload Bank / UPI QR Code Image</label>
+        <input id="qrFileInput" type="file" accept="image/*" onchange="uploadQrImage(event)">
+        <div class="row" style="margin-top:10px">
+          <button class="primary" style="margin-top:0" onclick="saveUpiSettings()">Save UPI / QR</button>
+          <button class="danger" onclick="clearQrImage()">Remove QR</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="setNames" class="hidden">
+      <button class="secondary" onclick="closeSettingPanels()">← Back to Settings</button>
+      <h2>Name Edit &amp; Admin</h2>
+      <div class="panel" id="friendNames"></div>
+      <button class="primary" onclick="saveNames()">Save Names</button>
+      <div class="panel" style="margin-top:14px">
+        <p class="muted" style="margin-top:0">Kisi bhi ek member ko Admin chunein. Admin ko entry add karne par approval nahi chahiye hoga.</p>
+        <label>Current Admin</label>
+        <select id="adminSelect" onchange="setAdminIndex(+this.value)"></select>
+      </div>
+    </div>
+  </section>
+
+  <footer>MY ROOM EXPENSE<br>Developed &amp; Design by <b style="color:var(--gold)">Mehebur Rahman</b></footer>
+</main>
+
+<script>
+const KEY='my_room_expense_v1';
+const PIN_KEY='my_room_expense_pin';
+let activityFilter='cost';
+let addEntryMode='cost';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{names:[],types:[],tx:[],pending:[],adminIndex:0};
+if(!Array.isArray(data.names))data.names=[];
+if(!Array.isArray(data.types))data.types=data.names.map(()=> 'Friend');
+if(!Array.isArray(data.pending))data.pending=[];
+if(typeof data.adminIndex!=='number'||data.adminIndex<0||data.adminIndex>=data.names.length)data.adminIndex=0;
+while(data.types.length<data.names.length)data.types.push('Friend');
+let newPersonType='Friend';
+let isAdminMode=false;
+
+const today=()=>new Date().toISOString().slice(0,10);
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();
+initChromeBaseHelper();
+startSyncLoop();}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function options(){return data.names.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');}
+
+
+function checkPinOnLoad(){
+  const savedPin=localStorage.getItem(PIN_KEY);
+  const overlay=document.getElementById('pinOverlay');
+  if(savedPin && savedPin.length===4){
+    overlay.classList.remove('hidden');
+    document.getElementById('pinInput').value='';
+    document.getElementById('pinError').textContent='';
+  } else {
+    overlay.classList.add('hidden');
+  }
+  updatePinStatus();
+}
+
+function getAdminName(){
+  return data.names[data.adminIndex]||data.names[0]||'None';
+}
+
+function updateRoleUI(){
+  const statusEl=document.getElementById('roleStatus');
+  const btnEl=document.getElementById('adminToggleBtn');
+  if(!statusEl||!btnEl) return;
+  const adminName=esc(getAdminName());
+  if(isAdminMode){
+    statusEl.innerHTML=`🛡️ Mode: <b style="color:var(--green)">Admin (${adminName})</b> (Direct add)`;
+    btnEl.textContent='Exit Admin';
+    btnEl.className='danger';
+    btnEl.style.margin='0';
+    btnEl.style.padding='7px 12px';
+    btnEl.style.fontSize='12px';
+  } else {
+    statusEl.innerHTML=`👤 Mode: <b style="color:var(--pale)">Member</b> · Admin: <b>${adminName}</b>`;
+    btnEl.textContent='Admin Login';
+    btnEl.className='secondary';
+    btnEl.style.margin='0';
+    btnEl.style.padding='7px 12px';
+    btnEl.style.fontSize='12px';
+  }
+}
+
+function toggleAdminMode(){
+  if(isAdminMode){
+    isAdminMode=false;
+    updateRoleUI();
+    return;
+  }
+  const savedPin=localStorage.getItem(PIN_KEY);
+  if(savedPin && savedPin.length===4){
+    const entered=prompt('Admin Mode ke liye 4-digit PIN enter karein:');
+    if(entered===null) return;
+    if(entered.trim()!==savedPin) return alert('Galat PIN! Admin Mode ON nahi hua.');
+  }
+  isAdminMode=true;
+  updateRoleUI();
+  renderAddEntryHistory();
+  renderUpi();
+}
+
+function unlockApp(){
+  const entered=document.getElementById('pinInput').value.trim();
+  const savedPin=localStorage.getItem(PIN_KEY);
+  if(entered===savedPin){
+    document.getElementById('pinOverlay').classList.add('hidden');
+    document.getElementById('pinError').textContent='';
+  } else {
+    document.getElementById('pinError').textContent='Galat PIN. Dobara koshish karein.';
+  }
+}
+
+function updatePinStatus(){
+  const savedPin=localStorage.getItem(PIN_KEY);
+  const el=document.getElementById('pinStatusText');
+  if(el) el.textContent=savedPin?'PIN lock ON hai. App kholne par 4-digit PIN mangega.':'PIN lock abhi OFF hai.';
+}
+
+function setAppPin(){
+  const val=document.getElementById('newPinInput').value.trim();
+  if(!/^\d{4}$/.test(val)) return alert('Kripya exactly 4 digits ka number enter karein (e.g. 1234).');
+  localStorage.setItem(PIN_KEY,val);
+  document.getElementById('newPinInput').value='';
+  updatePinStatus();
+  alert('4-digit PIN lock enable ho gaya!');
+}
+
+function removeAppPin(){
+  if(!localStorage.getItem(PIN_KEY)) return alert('PIN pehle se OFF hai.');
+  if(confirm('Kya aap PIN lock disable karna chahte hain?')){
+    localStorage.removeItem(PIN_KEY);
+    updatePinStatus();
+    alert('PIN lock disable ho gaya.');
+  }
+}
+
+function exportBackup(){
+  const payload=JSON.stringify({app:'MY ROOM EXPENSE',exportedAt:new Date().toISOString(),data},null,2);
+  const blob=new Blob([payload],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`MY_ROOM_EXPENSE_Backup_${today()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function importBackup(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const parsed=JSON.parse(e.target.result);
+      const imported=parsed.data?parsed.data:parsed;
+      if(!imported || !Array.isArray(imported.names) || !Array.isArray(imported.tx)){
+        return alert('Invalid backup file.');
+      }
+      if(confirm('Restore karne se current data replace ho jayega. Continue?')){
+        data=imported;
+        if(!Array.isArray(data.types))data.types=data.names.map(()=> 'Friend');if(!Array.isArray(data.pending))data.pending=[];if(typeof data.adminIndex!=='number'||data.adminIndex<0||data.adminIndex>=data.names.length)data.adminIndex=0;
+        save();
+        alert('Backup successfully restore ho gaya!');
+      }
+    }catch(err){
+      alert('Backup file read nahi ho payi: '+err.message);
+    }
+    event.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+
+function clearOnlyHistory(){
+  const savedPin=localStorage.getItem(PIN_KEY);
+  if(!isAdminMode && savedPin && savedPin.length===4){
+    const entered=prompt('History clear karne ke liye 4-digit PIN enter karein:');
+    if(entered===null) return;
+    if(entered.trim()!==savedPin) return alert('Galat PIN! History clear nahi hui.');
+  }
+  if(!confirm('Kya aap saari Monthly Cost, Deposit aur Pending history delete karna chahte hain? (Friends list wahi rahegi)')) return;
+  data.tx=[];
+  data.pending=[];
+  save();
+  alert('Saari history clear ho gayi! Ab aap nayi entries add kar sakte hain.');
+}
+
+function resetAllData(){
+  const savedPin=localStorage.getItem(PIN_KEY);
+  if(!isAdminMode && savedPin && savedPin.length===4){
+    const entered=prompt('Full Reset ke liye 4-digit PIN enter karein:');
+    if(entered===null) return;
+    if(entered.trim()!==savedPin) return alert('Galat PIN! Reset nahi hua.');
+  }
+  if(!confirm('⚠️ WARNING: Isse saare Friends/Members, Cost History aur Deposit History delete ho jayegi. Continue?')) return;
+  if(!confirm('Pakka sab delete karna hai? Delete hone ke baad data wapas nahi aayega.')) return;
+  data={names:[],types:[],tx:[],pending:[],adminIndex:0};
+  save();
+  alert('App poori tarah reset ho gaya hai! Ab aap naye members aur nayi entries daal sakte hain.');
+}
+
+
+const SYNC_KEY='my_room_expense_sync_cfg';
+let syncTimer=null;
+let lastCloudRev='';
+
+function getSyncCfg(){
+  try{ return JSON.parse(localStorage.getItem(SYNC_KEY)||'null')||{enabled:false,room:'',url:'',auth:''}; }
+  catch(e){ return {enabled:false,room:'',url:'',auth:''}; }
+}
+
+function updateSyncStatus(msg){
+  const el=document.getElementById('syncStatusText');
+  if(el) el.textContent=msg;
+}
+
+function saveSyncConfig(){
+  const room=(document.getElementById('syncRoomCode').value||'').trim().replace(/[^a-zA-Z0-9_-]/g,'');
+  let url=(document.getElementById('syncDbUrl').value||'').trim().replace(/\/+$/,'');
+  const auth=(document.getElementById('syncDbAuth').value||'').trim();
+  if(!room || !url.startsWith('https://')) return alert('Valid Room Code aur https:// Firebase DB URL enter karein.');
+  const cfg={enabled:true,room,url,auth};
+  localStorage.setItem(SYNC_KEY,JSON.stringify(cfg));
+  pushToCloud(true).then(()=>pullFromCloud(true));
+  startSyncLoop();
+  alert('Live Room Sync connected: '+room);
+}
+
+function disableSync(){
+  localStorage.setItem(SYNC_KEY,JSON.stringify({enabled:false,room:'',url:'',auth:''}));
+  if(syncTimer){ clearInterval(syncTimer); syncTimer=null; }
+  updateSyncStatus('Sync Mode: Offline (Local Only)');
+  alert('Cloud sync disconnect ho gaya.');
+}
+
+function cloudEndpoint(cfg){
+  const base=`${cfg.url}/rooms/${encodeURIComponent(cfg.room)}.json`;
+  return cfg.auth?`${base}?auth=${encodeURIComponent(cfg.auth)}`:base;
+}
+
+async function pushToCloud(force=false){
+  const cfg=getSyncCfg();
+  if(!cfg.enabled || !cfg.room || !cfg.url) return;
+  try{
+    const payload={updatedAt:Date.now(),data};
+    const res=await fetch(cloudEndpoint(cfg),{
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    lastCloudRev=JSON.stringify(data);
+    updateSyncStatus(`Sync ON · Room: ${cfg.room} · Just synced`);
+  }catch(err){
+    if(force) alert('Cloud push failed: '+err.message);
+    updateSyncStatus(`Sync Error (${cfg.room}) · Offline cache active`);
+  }
+}
+
+async function pullFromCloud(showAlert=false){
+  const cfg=getSyncCfg();
+  if(!cfg.enabled || !cfg.room || !cfg.url) return;
+  try{
+    const res=await fetch(cloudEndpoint(cfg),{cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const json=await res.json();
+    if(json && json.data && Array.isArray(json.data.names) && Array.isArray(json.data.tx)){
+      const remoteStr=JSON.stringify(json.data);
+      if(remoteStr!==JSON.stringify(data)){
+        data=json.data;
+        if(!Array.isArray(data.types))data.types=data.names.map(()=> 'Friend');
+        if(!Array.isArray(data.pending))data.pending=[];
+        if(typeof data.adminIndex!=='number'||data.adminIndex<0||data.adminIndex>=data.names.length)data.adminIndex=0;
+        localStorage.setItem(KEY,JSON.stringify(data));
+        render();
+      }
+      lastCloudRev=remoteStr;
+      updateSyncStatus(`Sync ON · Room: ${cfg.room} · Live`);
+    } else if(showAlert){
+      pushToCloud(true);
+    }
+  }catch(err){
+    updateSyncStatus(`Sync Waiting (${cfg.room}) · Using local data`);
+  }
+}
+
+
+function initChromeBaseHelper(){
+  const note=document.getElementById('chromeEnvNote');
+  if(!note) return;
+  const isHttp=location.protocol==='http:'||location.protocol==='https:';
+  if(isHttp){
+    note.innerHTML='🌐 <b>Chrome Web Mode:</b> Live Sync &amp; <b>Add to Home screen</b> (PWA) fully supported.';
+    if('serviceWorker' in navigator){
+      const swCode=`self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});`;
+      const blob=new Blob([swCode],{type:'application/javascript'});
+      const swUrl=URL.createObjectURL(blob);
+      navigator.serviceWorker.register(swUrl).catch(()=>{});
+    }
+  } else {
+    note.innerHTML='📁 <b>Chrome File Mode:</b> Local storage &amp; PDF/JSON backup kaam karenge. Live Firebase sync ke liye ise kisi free host (GitHub Pages / Netlify) par kholein.';
+  }
+}
+
+function startSyncLoop(){
+  if(syncTimer){ clearInterval(syncTimer); syncTimer=null; }
+  const cfg=getSyncCfg();
+  const rEl=document.getElementById('syncRoomCode');
+  const uEl=document.getElementById('syncDbUrl');
+  const aEl=document.getElementById('syncDbAuth');
+  if(rEl && document.activeElement!==rEl) rEl.value=cfg.room||'';
+  if(uEl && document.activeElement!==uEl) uEl.value=cfg.url||'';
+  if(aEl && document.activeElement!==aEl) aEl.value=cfg.auth||'';
+  if(!cfg.enabled || !cfg.room || !cfg.url){
+    updateSyncStatus('Sync Mode: Offline (Local Only)');
+    return;
+  }
+  pullFromCloud(false);
+  syncTimer=setInterval(()=>pullFromCloud(false), 6000);
+}
+
+const _origSave=save;
+save=function(){
+  _origSave();
+  if(JSON.stringify(data)!==lastCloudRev){
+    pushToCloud(false);
+  }
+};
+
+function totals(){
+  let deposits=0, common=0, personal=0, expense=0;
+  data.tx.forEach(t=>{
+    if(t.type==='deposit')deposits+=t.amount;
+    else{
+      expense+=t.amount;
+      if((t.paidBy??(t.source==='fund'?'fund':t.buyer))==='fund')common+=t.amount;
+      else personal+=t.amount;
+    }
+  });
+  const share=expense/Math.max(data.names.length,1);
+  const balances=data.names.map((_,i)=>{
+    let dep=data.tx.filter(t=>t.type==='deposit'&&t.friend===i).reduce((a,t)=>a+t.amount,0);
+    let own=data.tx.filter(t=>t.type==='expense'&&(t.paidBy??(t.source==='fund'?'fund':t.buyer))===i).reduce((a,t)=>a+t.amount,0);
+    return dep+own-share;
+  });
+  return {fund:deposits-common,expense,balances,share};
+}
+
+function addDeposit(){
+  let friend=+document.getElementById('depositFriend').value;
+  let amount=+document.getElementById('depositAmount').value;
+  let date=document.getElementById('depositDate').value;
+  if(!(amount>0)||!date)return alert('Enter a valid amount and date.');
+  const entry={id:Date.now(),type:'deposit',friend,amount,date};
+  document.getElementById('depositAmount').value='';
+  if(isAdminMode){
+    data.tx.unshift(entry);
+    save();
+    alert('Admin Mode: Deposit directly Main Fund mein add ho gaya!');
+  } else {
+    data.pending.unshift(entry);
+    save();
+    alert('Deposit approval ke liye submit ho gaya hai. Admin se Approve karwayein.');
+  }
+}
+
+function addExpense(){
+  let item=document.getElementById('item').value.trim();
+  let amount=+document.getElementById('expenseAmount').value;
+  let date=document.getElementById('expenseDate').value;
+  let paidBy=document.getElementById('paidBy').value==='fund'?'fund':+document.getElementById('paidBy').value;
+  if(!item||!(amount>0)||!date)return alert('Enter item, valid amount and date.');
+  const entry={id:Date.now(),type:'expense',item,amount,date,paidBy};
+  document.getElementById('item').value='';
+  document.getElementById('expenseAmount').value='';
+  if(isAdminMode){
+    data.tx.unshift(entry);
+    save();
+    alert('Admin Mode: Cost entry directly save ho gayi!');
+  } else {
+    data.pending.unshift(entry);
+    save();
+    alert('Cost entry approval ke liye submit ho gayi hai. Admin se Approve karwayein.');
+  }
+}
+
+
+function verifyAdminPin(actionLabel){
+  const savedPin = localStorage.getItem(PIN_KEY);
+  if(!savedPin || savedPin.length !== 4){
+    alert(`Admin verification ke liye pehle Settings → App PIN Lock mein 4-digit PIN set karein (${actionLabel} blocked).`);
+    return false;
+  }
+  const entered = prompt(`Admin verification: ${actionLabel} ke liye 4-digit PIN enter karein:`);
+  if(entered === null) return false;
+  if(entered.trim() !== savedPin){
+    alert(`Galat PIN! ${actionLabel} allow nahi hai.`);
+    return false;
+  }
+  isAdminMode = true;
+  updateRoleUI();
+  return true;
+}
+
+function del(id){
+  if(!verifyAdminPin('Delete')) return;
+  if(confirm('Delete this transaction?')){
+    data.tx=data.tx.filter(t=>t.id!==id);
+    save();
+  }
+}
+
+
+function toggleEntryActions(el, ev){
+  if(ev && ev.target && ev.target.closest('button')) return;
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.entry.open').forEach(node => node.classList.remove('open'));
+  if(!wasOpen) el.classList.add('open');
+}
+
+function editEntry(id){
+  if(!verifyAdminPin('Edit')) return;
+  const idx=data.tx.findIndex(t=>t.id===id);
+  if(idx===-1) return;
+  const x=data.tx[idx];
+  if(x.type==='deposit'){
+    const listStr=data.names.map((n,i)=>`${i}=${n}`).join(', ');
+    const fRaw=prompt(`Who deposited? (${listStr})`, String(x.friend ?? 0));
+    if(fRaw===null) return;
+    const friendIdx=+fRaw;
+    if(Number.isNaN(friendIdx)||friendIdx<0||friendIdx>=data.names.length) return alert('Invalid member index.');
+    const amtRaw=prompt('Amount (₹):', String(x.amount));
+    if(amtRaw===null) return;
+    const amount=+amtRaw;
+    if(!(amount>0)) return alert('Enter a valid amount.');
+    const date=prompt('Date (YYYY-MM-DD):', String(x.date||today()));
+    if(!date) return alert('Enter a valid date.');
+    data.tx[idx]={...x,friend:friendIdx,amount,date};
+  } else {
+    const item=(prompt('Item name:', String(x.item||''))||'').trim();
+    if(!item) return alert('Item name required.');
+    const amtRaw=prompt('Amount (₹):', String(x.amount));
+    if(amtRaw===null) return;
+    const amount=+amtRaw;
+    if(!(amount>0)) return alert('Enter a valid amount.');
+    const curPaid=(x.paidBy??(x.source==='fund'?'fund':x.buyer));
+    const payerList='fund=Main Fund, '+data.names.map((n,i)=>`${i}=${n}`).join(', ');
+    const pRaw=prompt(`Paid By (${payerList}):`, String(curPaid==='fund'?'fund':curPaid));
+    if(pRaw===null) return;
+    let paidBy;
+    if(pRaw.trim()==='fund'){
+      paidBy='fund';
+    } else {
+      const pIdx=+pRaw.trim();
+      if(Number.isNaN(pIdx)||pIdx<0||pIdx>=data.names.length) return alert('Invalid payer.');
+      paidBy=pIdx;
+    }
+    const date=prompt('Date (YYYY-MM-DD):', String(x.date||today()));
+    if(!date) return alert('Enter a valid date.');
+    data.tx[idx]={...x,item,amount,paidBy,date};
+  }
+  save();
+  alert('Entry update ho gayi!');
+}
+
+function approveTx(id){
+  const savedPin=localStorage.getItem(PIN_KEY);
+  if(!isAdminMode && savedPin && savedPin.length===4){
+    const entered=prompt('Approval ke liye 4-digit Admin PIN enter karein:');
+    if(entered===null) return;
+    if(entered.trim()!==savedPin) return alert('Galat PIN! Entry approve nahi hui.');
+  }
+  const idx=data.pending.findIndex(t=>t.id===id);
+  if(idx===-1) return;
+  const [entry]=data.pending.splice(idx,1);
+  data.tx.unshift(entry);
+  save();
+  alert('Entry Approved! Ab ye Main Fund aur Balance mein add ho gayi hai.');
+}
+
+function rejectTx(id){
+  if(!confirm('Is pending entry ko Reject / Delete karein?')) return;
+  data.pending=data.pending.filter(t=>t.id!==id);
+  save();
+}
+
+
+const UPI_KEY='my_room_expense_upi';
+const QR_KEY='my_room_expense_qr';
+
+function saveUpiSettings(){
+  const val=document.getElementById('upiIdInput').value.trim();
+  localStorage.setItem(UPI_KEY,val);
+  renderUpi();
+  alert('UPI ID save ho gaya!');
+}
+
+function uploadQrImage(event){
+  const file=event.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      localStorage.setItem(QR_KEY,e.target.result);
+      renderUpi();
+      alert('QR Code image save ho gayi!');
+    }catch(err){
+      alert('Image bahut badi hai. Kripya chhota QR screenshot upload karein.');
+    }
+    event.target.value='';
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearQrImage(){
+  if(!localStorage.getItem(QR_KEY)) return alert('Koi QR image saved nahi hai.');
+  if(confirm('Kya aap saved QR Code remove karna chahte hain?')){
+    localStorage.removeItem(QR_KEY);
+    renderUpi();
+  }
+}
+
+function copyUpiId(){
+  const val=localStorage.getItem(UPI_KEY)||'';
+  if(!val) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(val).then(()=>alert('UPI ID copied: '+val)).catch(()=>prompt('Copy UPI ID:',val));
+  } else {
+    prompt('Copy UPI ID:',val);
+  }
+}
+
+function renderUpi(){
+  const disp=document.getElementById('upiDisplay');
+  const inp=document.getElementById('upiIdInput');
+  const upi=localStorage.getItem(UPI_KEY)||'';
+  const qr=localStorage.getItem(QR_KEY)||'';
+  if(inp && document.activeElement!==inp) inp.value=upi;
+  if(!disp) return;
+  if(!upi && !qr){
+    disp.innerHTML=`<div class="muted" style="padding:12px 0">Abhi koi UPI ID ya QR Code add nahi hai.<br><b>Settings → UPI ID &amp; Bank QR Code</b> mein jakar add karein.</div><button class="secondary" style="margin-top:4px" onclick="tab('appSettings')">＋ Add UPI / QR in Settings</button>`;
+    return;
+  }
+  let out='';
+  if(qr){
+    out+=`<div style="background:#fff;padding:10px;border-radius:12px;display:inline-block;margin-bottom:12px"><img src="${qr}" alt="UPI QR Code" style="max-width:220px;width:100%;height:auto;display:block;border-radius:6px"></div>`;
+  }
+  if(upi){
+    out+=`<div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:4px">
+      <b style="color:var(--pale);font-size:15px;letter-spacing:0.3px">${esc(upi)}</b>
+      <button class="secondary" style="margin:0;padding:6px 12px;font-size:12px" onclick="copyUpiId()">Copy UPI</button>
+    </div>`;
+  }
+  disp.innerHTML=out;
+}
+
+function render(){
+  let t=totals();
+  document.getElementById('fund').textContent=money(t.fund);
+  document.getElementById('spent').textContent=money(t.expense);
+  const chTop=document.getElementById('costHistoryTotalTop');
+  if(chTop) chTop.textContent='Total Cost: '+money(t.expense);
+  document.getElementById('depositFriend').innerHTML=options();
+  document.getElementById('paidBy').innerHTML='<option value="fund">Main Fund</option>'+data.names.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');
+  document.getElementById('balances').innerHTML=data.names.length?data.names.map((n,i)=>`<div class="friend" onclick="openFriend(${i},'dashboard')"><span class="fname">${esc(n)}${i===data.adminIndex?' <span class="tag" style="margin-left:6px;padding:2px 6px;font-size:10px">ADMIN</span>':''}　<span class="${t.balances[i]>=0?'positive':'negative'}">${t.balances[i]>=0?'↗':'↙'}</span></span><b class="${t.balances[i]>=0?'positive':'negative'}">${t.balances[i]>=0?'+':'−'}${money(Math.abs(t.balances[i]))}</b></div>`).join(''):'<span class="muted">Abhi koi member add nahi hai — <b>Friends</b> tab se add karein.</span>';
+  const row=x=>{
+    let title=x.type==='deposit'?`Deposit · ${esc(data.names[x.friend])}`:`${esc(x.item)} · Paid by ${((x.paidBy??(x.source==='fund'?'fund':x.buyer))==='fund')?'Main Fund':esc(data.names[x.paidBy??x.buyer]||'Friend')}`;
+    let sub=x.type==='deposit'?'Added to Main Fund':(((x.paidBy??(x.source==='fund'?'fund':x.buyer))==='fund')?'Main Fund paid':'Personal payment · added to friend deposit');
+    return `<div class="entry" onclick="toggleEntryActions(this,event)"><div class="entrytop"><b>${title}</b><b>${money(x.amount)}</b></div><div class="muted">${esc(displayDate(x.date))} · ${sub}</div><div class="entry-hint">Tap for Edit / Delete</div><div class="entry-actions"><button class="secondary" style="margin:0;padding:6px 12px" onclick="editEntry(${x.id})">✎ Edit</button><button class="danger" style="margin:0;padding:6px 10px" onclick="del(${x.id})">Delete</button></div></div>`;
+  };
+  renderRecent(row);
+  let costs=data.tx.filter(x=>x.type==='expense'), deposits=data.tx.filter(x=>x.type==='deposit');
+  const cListEl=document.getElementById('costHistoryList');
+  if(!costs.length){
+    cListEl.innerHTML='<span class="muted">No cost history yet.</span>';
+  } else {
+    const groups={};
+    costs.forEach(x=>{
+      const d=x.date||'unknown';
+      if(!groups[d]) groups[d]=[];
+      groups[d].push(x);
+    });
+    const dates=Object.keys(groups).sort((a,b)=>String(b).localeCompare(String(a)));
+    cListEl.innerHTML=dates.map(d=>{
+      const items=groups[d];
+      const dayTotal=items.reduce((a,x)=>a+Number(x.amount||0),0);
+      const label=d==='unknown'?'No Date':displayDate(d);
+      return `<div style="margin-bottom:14px">
+        <div class="entrytop" style="padding:8px 10px;background:#faf6ec;border:1px solid #e5d8b8;border-radius:9px;margin-bottom:6px">
+          <b style="color:var(--pale)">${esc(label)}</b>
+          <b style="color:var(--gold)">Day Total: ${money(dayTotal)}</b>
+        </div>
+        ${items.map(row).join('')}
+      </div>`;
+    }).join('');
+  }
+  const hCalcEl=document.getElementById('historyTotalCalcBox');
+  if(hCalcEl){
+    const s=statementData();
+    const diff=s.depositTotal-s.costTotal;
+    hCalcEl.innerHTML=`<div style="font-size:13px;line-height:1.8">
+      <div class="entrytop"><span class="muted">Total Deposit (${esc(s.m)})</span><b>${money(s.depositTotal)}</b></div>
+      <div class="entrytop"><span class="muted">Total Cost (${esc(s.m)})</span><b>${money(s.costTotal)}</b></div>
+      <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #d6c59c" class="entrytop">
+        <b style="color:var(--pale)">Total Calculation</b>
+        <b class="${diff>=0?'positive':'negative'}">${money(s.depositTotal)} − ${money(s.costTotal)} = ${diff>=0?'':'−'}${money(Math.abs(diff))}</b>
+      </div>
+    </div>`;
+  }
+  const allDeposits=data.tx.filter(x=>x.type==='deposit'||(x.type==='expense'&&(x.paidBy??(x.source==='fund'?'fund':x.buyer))!=='fund'));
+  document.getElementById('depositHistoryList').innerHTML=allDeposits.length?allDeposits.map(x=>{
+    if(x.type==='deposit') return row(x);
+    const payer=x.paidBy??x.buyer;
+    const pname=esc(data.names[payer]||'Friend');
+    return `<div class="entry" onclick="toggleEntryActions(this,event)"><div class="entrytop"><b>${esc(x.item)} · Deposit Credit (${pname})</b><b class="positive">+${money(x.amount)}</b></div><div class="muted">${esc(displayDate(x.date))} · Paid personally by ${pname} (added to deposit)</div><div class="entry-hint">Tap for Edit / Delete</div><div class="entry-actions"><button class="secondary" style="margin:0;padding:6px 12px" onclick="editEntry(${x.id})">✎ Edit</button><button class="danger" style="margin:0;padding:6px 10px" onclick="del(${x.id})">Delete</button></div></div>`;
+  }).join(''):'<span class="muted">No deposit fund history yet.</span>';
+  const pBox=document.getElementById('pendingBox');
+  const pCount=document.getElementById('pendingCount');
+  const pList=document.getElementById('pendingList');
+  if(data.pending.length){
+    pBox.classList.remove('hidden');
+    pCount.textContent=data.pending.length;
+    pList.innerHTML=data.pending.map(x=>{
+      let title=x.type==='deposit'?`Deposit · ${esc(data.names[x.friend]||'Friend')}`:`${esc(x.item)} · Paid by ${((x.paidBy??(x.source==='fund'?'fund':x.buyer))==='fund')?'Main Fund':esc(data.names[x.paidBy??x.buyer]||'Friend')}`;
+      let sub=x.type==='deposit'?'Pending Deposit to Main Fund':(((x.paidBy??(x.source==='fund'?'fund':x.buyer))==='fund')?'Pending Cost (Main Fund)':'Pending Cost (Friend Paid)');
+      return `<div class="entry"><div class="entrytop"><b>${title}</b><b>${money(x.amount)}</b></div><div class="muted">${esc(displayDate(x.date))} · ${sub}</div><div class="row" style="margin-top:8px;gap:8px"><button class="primary" style="margin-top:0;padding:8px" onclick="approveTx(${x.id})">✓ Approve</button><button class="danger" style="padding:8px" onclick="rejectTx(${x.id})">✕ Reject</button></div></div>`;
+    }).join('');
+  } else {
+    pBox.classList.add('hidden');
+  }
+  updateStatementPreview();
+  document.getElementById('friendNames').innerHTML=data.names.length?data.names.map((n,i)=>`<div style="margin-top:${i?10:0}px">${i===data.adminIndex?'<div style="margin-bottom:4px;font-size:11px"><b style="color:var(--green)">ADMIN</b></div>':''}<div style="display:flex;align-items:center;gap:8px"><input id="name${i}" value="${esc(n)}" maxlength="24" style="flex:1"><button type="button" class="secondary" title="Edit Name" aria-label="Edit Name" style="margin:0;padding:10px 12px;font-size:14px;line-height:1" onclick="focusNameEdit(${i})">✎</button><button type="button" title="Delete Member" aria-label="Delete Member" style="margin:0;padding:10px 12px;font-size:14px;line-height:1;background:#fff1f2;border:1px solid #fecdd3;border-radius:12px" onclick="deleteMember(${i})"><span style="color:#dc2626">🗑</span></button></div></div>`).join(''):'<span class="muted">Abhi koi member add nahi hai.</span>';
+  const mList=document.getElementById('membersListPanel');
+  if(mList){
+    mList.innerHTML=data.names.length?data.names.map((n,i)=>`<div class="friend" style="cursor:default"><span class="fname">${i+1}. ${esc(n)}${i===data.adminIndex?' <span class="tag" style="margin-left:6px;padding:2px 6px;font-size:10px">ADMIN</span>':''}</span><span class="muted">${esc(data.types[i]||'Friend')}</span></div>`).join(''):'<span class="muted">Abhi koi member add nahi hai — upar <b>＋ Add Person</b> dabayein.</span>';
+  }
+  const aSel=document.getElementById('adminSelect');
+  if(aSel) aSel.innerHTML=data.names.map((n,i)=>`<option value="${i}"${i===data.adminIndex?' selected':''}>${esc(n)}${i===data.adminIndex?' (Admin)':''}</option>`).join('');
+  updateRoleUI();
+  renderAddEntryHistory();
+  renderUpi();
+}
+
+function showAddPerson(type='Friend'){
+  newPersonType=type;
+  document.getElementById('addPersonForm').classList.remove('hidden');
+  document.getElementById('newPersonName').value='';
+  document.getElementById('addPersonTitle').textContent='Add '+type;
+}
+
+function hideAddPerson(){
+  document.getElementById('addPersonForm').classList.add('hidden');
+  document.getElementById('newPersonName').value='';
+}
+
+function addPerson(){
+  let name=document.getElementById('newPersonName').value.trim();
+  if(!name)return alert('Enter a name.');
+  data.names.push(name);
+  data.types.push(newPersonType);
+  document.getElementById('addPersonForm').classList.add('hidden');
+  save();
+  tab('settings');
+  alert(newPersonType+' added.');
+}
+
+function setAdminIndex(i){
+  data.adminIndex=i;
+  save();
+  updateRoleUI();
+  alert((data.names[i]||'Member')+' ab Admin hain!');
+}
+
+function saveNames(){
+  data.names=data.names.map((_,i)=>document.getElementById('name'+i).value.trim()||`Friend ${i+1}`);
+  save();
+  updateRoleUI();
+  alert('Friend names saved.');
+}
+
+function focusNameEdit(i){
+  const inp=document.getElementById('name'+i);
+  if(!inp) return;
+  inp.focus();
+  inp.select();
+}
+
+function deleteMember(i){
+  if(data.names.length<=1) return alert('Kam se kam 1 member hona zaroori hai.');
+  if(!verifyAdminPin('Delete Member')) return;
+  const name=data.names[i]||`Friend ${i+1}`;
+  if(!confirm(`Kya aap "${name}" ko list se delete karna chahte hain?`)) return;
+  data.names.splice(i,1);
+  if(Array.isArray(data.types)) data.types.splice(i,1);
+  if(data.adminIndex===i) data.adminIndex=0;
+  else if(data.adminIndex>i) data.adminIndex-=1;
+  data.tx=data.tx.map(t=>{
+    const copy={...t};
+    if(copy.type==='deposit'){
+      if(copy.friend===i) copy.friend=0;
+      else if(copy.friend>i) copy.friend-=1;
+    } else {
+      const p=copy.paidBy??(copy.source==='fund'?'fund':copy.buyer);
+      if(p!==undefined && p!=='fund'){
+        if(+p===i) copy.paidBy='fund';
+        else if(+p>i) copy.paidBy=+p-1;
+      }
+    }
+    return copy;
+  });
+  data.pending=data.pending.map(t=>{
+    const copy={...t};
+    if(copy.type==='deposit'){
+      if(copy.friend===i) copy.friend=0;
+      else if(copy.friend>i) copy.friend-=1;
+    } else {
+      const p=copy.paidBy??(copy.source==='fund'?'fund':copy.buyer);
+      if(p!==undefined && p!=='fund'){
+        if(+p===i) copy.paidBy='fund';
+        else if(+p>i) copy.paidBy=+p-1;
+      }
+    }
+    return copy;
+  });
+  save();
+  updateRoleUI();
+  alert(`"${name}" delete ho gaya.`);
+}
+
+function renderRecent(row){
+  const el=document.getElementById('recent');
+  if(!el) return;
+  let list=data.tx.filter(x=>activityFilter==='cost'?x.type==='expense':x.type==='deposit');
+  el.innerHTML=list.length?list.slice(0,8).map(row).join(''):'<span class="muted">No '+(activityFilter==='cost'?'costs':'deposits')+' yet.</span>';
+  const ct=document.getElementById('costTab'), dt=document.getElementById('depositTab');
+  if(ct) ct.style.background=activityFilter==='cost'?'#8d6a2d':'#201b10';
+  if(dt) dt.style.background=activityFilter==='deposit'?'#8d6a2d':'#201b10';
+}
+
+function activityMode(mode){activityFilter=mode;render();}
+function entryMode(mode){
+  addEntryMode=mode;
+  document.getElementById('costForm').classList.toggle('hidden',mode!=='cost');
+  document.getElementById('depositForm').classList.toggle('hidden',mode!=='deposit');
+  document.getElementById('addCostTab').style.background=mode==='cost'?'#e11d48':'#fff1f2';document.getElementById('addCostTab').style.color=mode==='cost'?'#ffffff':'#be123c';
+  document.getElementById('addDepositTab').style.background=mode==='deposit'?'#059669':'#ecfdf5';document.getElementById('addDepositTab').style.color=mode==='deposit'?'#ffffff':'#047857';
+  renderAddEntryHistory();
+  renderUpi();
+}
+function renderAddEntryHistory(){
+  const listEl=document.getElementById('addEntryHistoryList');
+  const titleEl=document.getElementById('addEntryHistoryTitle');
+  const totalEl=document.getElementById('addEntryHistoryTotal');
+  if(!listEl||!titleEl) return;
+  const row=x=>{
+    let title=x.type==='deposit'?`Deposit · ${esc(data.names[x.friend])}`:`${esc(x.item)} · Paid by ${((x.paidBy??(x.source==='fund'?'fund':x.buyer))==='fund')?'Main Fund':esc(data.names[x.paidBy??x.buyer]||'Friend')}`;
+    let sub=x.type==='deposit'?'Added to Main Fund':(((x.paidBy??(x.source==='fund'?'fund':x.buyer))==='fund')?'Main Fund paid':'Personal payment · added to friend deposit');
+    return `<div class="entry" onclick="toggleEntryActions(this,event)"><div class="entrytop"><b>${title}</b><b>${money(x.amount)}</b></div><div class="muted">${esc(displayDate(x.date))} · ${sub}</div><div class="entry-hint">Tap for Edit / Delete</div><div class="entry-actions"><button class="secondary" style="margin:0;padding:6px 12px" onclick="editEntry(${x.id})">✎ Edit</button><button class="danger" style="margin:0;padding:6px 10px" onclick="del(${x.id})">Delete</button></div></div>`;
+  };
+  if(addEntryMode==='cost'){
+    titleEl.textContent='Cost History';
+    const costs=data.tx.filter(x=>x.type==='expense');
+    const sum=costs.reduce((a,x)=>a+Number(x.amount||0),0);
+    if(totalEl) totalEl.textContent='Total: '+money(sum);
+    if(!costs.length){
+      listEl.innerHTML='<span class="muted">No cost history yet.</span>';
+    } else {
+      const groups={};
+      costs.forEach(x=>{
+        const d=x.date||'unknown';
+        if(!groups[d]) groups[d]=[];
+        groups[d].push(x);
+      });
+      const dates=Object.keys(groups).sort((a,b)=>String(b).localeCompare(String(a)));
+      listEl.innerHTML=dates.map(d=>{
+        const items=groups[d];
+        const dayTotal=items.reduce((a,x)=>a+Number(x.amount||0),0);
+        const label=d==='unknown'?'No Date':displayDate(d);
+        return `<div style="margin-bottom:14px">
+          <div class="entrytop" style="padding:8px 10px;background:#faf6ec;border:1px solid #e5d8b8;border-radius:9px;margin-bottom:6px">
+            <b style="color:var(--pale)">${esc(label)}</b>
+            <b style="color:var(--gold)">Day Total: ${money(dayTotal)}</b>
+          </div>
+          ${items.map(row).join('')}
+        </div>`;
+      }).join('');
+    }
+  } else {
+    titleEl.textContent='Deposit Fund History';
+    const deposits=data.tx.filter(x=>x.type==='deposit'||(x.type==='expense'&&(x.paidBy??(x.source==='fund'?'fund':x.buyer))!=='fund'));
+    const sum=deposits.reduce((a,x)=>a+Number(x.amount||0),0);
+    if(totalEl) totalEl.textContent='Total: '+money(sum);
+    listEl.innerHTML=deposits.length?deposits.slice(0,10).map(x=>{
+      if(x.type==='deposit') return row(x);
+      const payer=x.paidBy??x.buyer;
+      const pname=esc(data.names[payer]||'Friend');
+      return `<div class="entry" onclick="toggleEntryActions(this,event)"><div class="entrytop"><b>${esc(x.item)} · Deposit Credit (${pname})</b><b class="positive">+${money(x.amount)}</b></div><div class="muted">${esc(displayDate(x.date))} · Paid personally by ${pname} (added to deposit)</div><div class="entry-hint">Tap for Edit / Delete</div><div class="entry-actions"><button class="secondary" style="margin:0;padding:6px 12px" onclick="editEntry(${x.id})">✎ Edit</button><button class="danger" style="margin:0;padding:6px 10px" onclick="del(${x.id})">Delete</button></div></div>`;
+    }).join(''):'<span class="muted">No deposit fund history yet.</span>';
+  }
+}
+
+
+function openFriend(i, source='dashboard'){
+  if(source !== 'dashboard') return;
+  let name=data.names[i];
+  let deposits=data.tx.filter(x=>x.type==='deposit'&&x.friend===i);
+  let personal=data.tx.filter(x=>x.type==='expense'&&(x.paidBy??(x.source==='fund'?'fund':x.buyer))===i);
+  let depTotal=deposits.reduce((a,x)=>a+Number(x.amount||0),0);
+  let personalTotal=personal.reduce((a,x)=>a+Number(x.amount||0),0);
+  let totalCredit=depTotal+personalTotal;
+  let combined=[...deposits.map(x=>({...x,_kind:'deposit'})),...personal.map(x=>({...x,_kind:'personal'}))].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  document.getElementById('friendTitle').textContent=name+' · All Transactions';
+  document.getElementById('friendDeposits').textContent=money(totalCredit);
+  document.getElementById('friendPaidCard').classList.remove('hidden');
+  document.getElementById('friendPaidCard').innerHTML=`<div class="cards" style="margin-top:-4px"><div class="metric"><small>CASH DEPOSIT (FUND)</small><strong>${money(depTotal)}</strong></div><div class="metric"><small>PAID BY ${esc(name.toUpperCase())}</small><strong>${money(personalTotal)}</strong></div></div>`;
+  document.getElementById('friendHistoryList').innerHTML=combined.length?combined.map(x=>{
+    if(x._kind==='deposit') return `<div class="entry"><div class="entrytop"><b>Deposit to Main Fund</b><b class="positive">+${money(x.amount)}</b></div><div class="muted">${esc(displayDate(x.date))} · Cash deposit</div></div>`;
+    return `<div class="entry"><div class="entrytop"><b>${esc(x.item||'Expense')} (Paid by ${esc(name)})</b><b class="positive">+${money(x.amount)}</b></div><div class="muted">${esc(displayDate(x.date))} · Personal expense (credit)</div></div>`;
+  }).join(''):'<span class="muted">No transactions for this person.</span>';
+  tab('friendHistory');
+}
+
+function selectedMonth(){return document.getElementById('statementMonth').value || today().slice(0,7);}
+function monthTransactions(){let m=selectedMonth();return data.tx.filter(x=>String(x.date||'').slice(0,7)===m).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));}
+
+function statementData(){
+  let m=selectedMonth(),tx=monthTransactions(),deposits=tx.filter(x=>x.type==='deposit'),costs=tx.filter(x=>x.type==='expense');
+  let costTotal=costs.reduce((a,x)=>a+Number(x.amount||0),0);
+  let memberRows=data.names.map((name,i)=>{
+    let fundDep=deposits.filter(x=>Number(x.friend)===i).reduce((a,x)=>a+Number(x.amount||0),0);
+    let personal=costs.filter(x=>{let p=x.paidBy??(x.source==='fund'?'fund':x.buyer);return p!=='fund'&&Number(p)===i;}).reduce((a,x)=>a+Number(x.amount||0),0);
+    let deposited=fundDep+personal;
+    let share=data.names.length?costTotal/data.names.length:0;
+    return {name,deposited,fundDep,personal,share,net:deposited-share};
+  });
+  let depositTotal=memberRows.reduce((a,r)=>a+r.deposited,0);
+  let endDate=m+'-31';
+  let through=data.tx.filter(x=>String(x.date||'')<=endDate);
+  let mainFund=through.filter(x=>x.type==='deposit').reduce((a,x)=>a+Number(x.amount||0),0)-through.filter(x=>x.type==='expense'&&(x.paidBy??(x.source==='fund'?'fund':x.buyer))==='fund').reduce((a,x)=>a+Number(x.amount||0),0);
+  return {m,tx,deposits,costs,depositTotal,costTotal,memberRows,mainFund};
+}
+
+function displayDate(iso){if(!iso)return '';let [y,m,d]=iso.split('-');return `${d} ${m} ${y.slice(-2)}`;}
+function monthYearLabel(ym){
+  if(!ym)return '';
+  const parts=String(ym).split('-');
+  if(parts.length<2)return String(ym);
+  const y=+parts[0], m=+parts[1]-1;
+  const dt=new Date(y,m,1);
+  if(isNaN(dt.getTime()))return String(ym);
+  return dt.toLocaleString('en-GB',{month:'long',year:'numeric'});
+}
+
+function updateStatementPreview(){
+  const hCalcEl=document.getElementById('historyTotalCalcBox');
+  if(hCalcEl){
+    const s=statementData();
+    const diff=s.depositTotal-s.costTotal;
+    hCalcEl.innerHTML=`<div style="font-size:13px;line-height:1.8">
+      <div class="entrytop"><span class="muted">Total Deposit (${esc(s.m)})</span><b>${money(s.depositTotal)}</b></div>
+      <div class="entrytop"><span class="muted">Total Cost (${esc(s.m)})</span><b>${money(s.costTotal)}</b></div>
+      <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #d6c59c" class="entrytop">
+        <b style="color:var(--pale)">Total Calculation</b>
+        <b class="${diff>=0?'positive':'negative'}">${money(s.depositTotal)} − ${money(s.costTotal)} = ${diff>=0?'':'−'}${money(Math.abs(diff))}</b>
+      </div>
+    </div>`;
+  }
+  const dEl=document.getElementById('depositStatementPreview');
+  const cEl=document.getElementById('costStatementPreview');
+  if(!dEl||!cEl) return;
+  let s=statementData();
+  dEl.innerHTML=`<b>${esc(s.m)}</b><br>Total Deposited: ${money(s.depositTotal)}<br>Deposit Entries: ${s.deposits.length}<br><br>${s.memberRows.map(r=>`${esc(r.name)}: ${money(r.deposited)} deposit · ${r.net>=0?'+':'−'}${money(Math.abs(r.net))} net`).join('<br>')}<br><b>Closing Main Fund: ${money(s.mainFund)}</b>`;
+  cEl.innerHTML=`<b>${esc(s.m)}</b><br>Total Cost: ${money(s.costTotal)}<br>Cost Entries: ${s.costs.length}<br>Closing Main Fund after costs: ${money(s.mainFund)}`;
+}
+
+function monthlyRows(s,kind){
+  let tx=kind==='cost'?s.costs:s.deposits;
+  if(kind==='deposit') {
+    const totFund = s.memberRows.reduce((a,r)=>a+r.deposited,0);
+    return (s.memberRows.map(r=>`<tr><td>${esc(r.name)}</td><td class="amt">${money(r.deposited)}</td><td class="amt ${r.net>=0?'positive':'negative'}">${r.net>=0?'+':'−'}${money(Math.abs(r.net))}</td></tr>`).join('') || '<tr><td colspan="3">No members</td></tr>') + `<tr class="grand"><th>Total</th><th class="amt">${money(totFund)}</th><th class="amt">—</th></tr>`;
+  }
+  if(!tx.length) return '<tr><td colspan="4">No costs this month</td></tr>';
+  const groups={};
+  tx.forEach(x=>{const d=x.date||'unknown';if(!groups[d])groups[d]=[];groups[d].push(x);});
+  const dates=Object.keys(groups).sort((a,b)=>String(a).localeCompare(String(b)));
+  return dates.map(d=>{
+    const items=groups[d];
+    const dayTotal=items.reduce((a,x)=>a+Number(x.amount||0),0);
+    const label=d==='unknown'?'No Date':displayDate(d);
+    const rows=items.map(x=>{let payer=(x.paidBy??(x.source==='fund'?'fund':x.buyer));return `<tr><td>${esc(label)}</td><td>${payer==='fund'?'Main Fund':esc(data.names[payer]||'Person')}</td><td>${esc(x.item||'Cost')}</td><td class="amt">${money(x.amount)}</td></tr>`;}).join('');
+    return rows + `<tr class="day-total-row"><td colspan="3" style="text-align:right">${esc(label)} — Day Total</td><td class="amt">${money(dayTotal)}</td></tr>`;
+  }).join('') + `<tr class="grand" style="background:#fdf8ec"><th colspan="3" style="text-align:right">Grand Total Cost (${esc(monthYearLabel(s.m))})</th><th class="amt">${money(s.costTotal)}</th></tr>`;
+}
+
+function downloadMonthlyPDF(){
+  let s=statementData(),w=window.open('','_blank');
+  if(!w){alert('Please allow pop-ups in Chrome to download the PDF.');return;}
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>MY ROOM EXPENSE ${s.m}</title><style>
+  @page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;color:#171717;margin:0}
+  h1{text-align:center;margin:0 0 5px;font-size:22px}.month{text-align:center;margin-bottom:14px;color:#555}
+  h2{font-size:16px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid #b18a35}
+  .total{font-weight:bold;margin:7px 0 10px;font-size:13px}table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:16px}
+  th,td{border:1px solid #bbb;padding:6px;text-align:left}th{background:#eee}.amt{text-align:right;white-space:nowrap}
+  .day-total-row{background:linear-gradient(90deg,#fef3c7,#fde68a);color:#78350f;font-weight:bold;border-left:4px solid #b88a2e}
+  .day-total-row td{border-color:#e2c98d}
+  .summary{border:1px solid #777;padding:10px;margin-top:14px;font-weight:bold}.positive{color:#087c45}.negative{color:#bb2636}
+  .foot{margin-top:14px;text-align:center;color:#666;font-size:9px}
+  </style></head><body><h1>MY ROOM EXPENSE</h1><div class="month">Monthly Statement · ${esc(monthYearLabel(s.m))}</div>
+  <section><h2>Deposit Fund Summary · Member-wise</h2><div class="total">Total Deposited: ${money(s.depositTotal)} · Entries: ${s.deposits.length}</div>
+  <table><thead><tr><th>Member</th><th class="amt">Fund Deposit</th><th class="amt">Net Balance (+ / −)</th></tr></thead><tbody>${monthlyRows(s,'deposit')}</tbody></table></section>
+  <section><h2>Cost History</h2><div class="total">Total Cost: ${money(s.costTotal)} · Entries: ${s.costs.length}</div>
+  <table><thead><tr><th>Date</th><th>Paid By</th><th>Item</th><th>Amount</th></tr></thead><tbody>${monthlyRows(s,'cost')}</tbody></table></section>
+  <div class="summary">
+  <div style="margin-bottom:6px">Total Deposit: ${money(s.depositTotal)} &nbsp; | &nbsp; <b>Grand Total Cost (${esc(monthYearLabel(s.m))}): ${money(s.costTotal)}</b></div>
+  <div style="padding-top:6px;border-top:1px dashed #aaa;font-size:13px">
+    Total Calculation: ${money(s.depositTotal)} − ${money(s.costTotal)} = <span class="${(s.depositTotal - s.costTotal)>=0?'positive':'negative'}">${(s.depositTotal - s.costTotal)>=0?'':'−'}${money(Math.abs(s.depositTotal - s.costTotal))}</span>
+  </div>
+  <div style="margin-top:6px;font-size:11px;color:#444;font-weight:normal">Closing Main Fund Balance (after deposits and Main Fund-paid costs): <b>${money(s.mainFund)}</b></div>
+</div>
+  <div class="foot">MY ROOM EXPENSE · Black &amp; Gold · Design by Mehebur Rahman</div><script>window.onload=()=>{setTimeout(()=>window.print(),300)};<\/script></body></html>`);
+  w.document.close();
+}
+
+function shareMonthlyWhatsApp(){
+  let s=statementData();
+  let lines=[`MY ROOM EXPENSE - Monthly Statement (${s.m})`,`DEPOSIT FUND SUMMARY`,`Total Deposited: ${money(s.depositTotal)}`];
+  s.memberRows.forEach(r=>lines.push(`${r.name}: Fund Deposit ${money(r.deposited)} | Net ${r.net>=0?'+':'−'}${money(Math.abs(r.net))}`));
+  lines.push('','COST HISTORY',`Grand Total Cost (${monthYearLabel(s.m)}): ${money(s.costTotal)}`);
+  s.costs.forEach(x=>{let payer=(x.paidBy??(x.source==='fund'?'fund':x.buyer));lines.push(`${displayDate(x.date)} | Paid by ${payer==='fund'?'Main Fund':(data.names[payer]||'Person')} | ${x.item} | ${money(x.amount)}`);});
+  lines.push('','Total Deposit: '+money(s.depositTotal)+' | Total Cost: '+money(s.costTotal),'Calculation: '+money(s.depositTotal)+' - '+money(s.costTotal)+' = '+money(s.depositTotal - s.costTotal),'Closing Main Fund Balance: '+money(s.mainFund));
+  location.href='https://wa.me/?text='+encodeURIComponent(lines.join('\n'));
+}
+
+function setLastNDays(n){
+  const toEl=document.getElementById('rangeToDate');
+  const fromEl=document.getElementById('rangeFromDate');
+  const endStr=(toEl && toEl.value) || today();
+  const endDt=new Date(endStr+'T00:00:00');
+  const startDt=new Date(endDt.getTime() - (Math.max(1,n)-1)*86400000);
+  const fmt=d=>d.toISOString().slice(0,10);
+  if(fromEl) fromEl.value=fmt(startDt);
+  if(toEl) toEl.value=endStr;
+}
+
+function rangeStatementData(){
+  const from=(document.getElementById('rangeFromDate')?.value)||today();
+  const to=(document.getElementById('rangeToDate')?.value)||today();
+  const start=from<=to?from:to;
+  const end=from<=to?to:from;
+  const tx=data.tx.filter(x=>{const d=String(x.date||'');return d>=start&&d<=end;}).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const deposits=tx.filter(x=>x.type==='deposit');
+  const costs=tx.filter(x=>x.type==='expense');
+  const costTotal=costs.reduce((a,x)=>a+Number(x.amount||0),0);
+  const memberRows=data.names.map((name,i)=>{
+    const fundDep=deposits.filter(x=>Number(x.friend)===i).reduce((a,x)=>a+Number(x.amount||0),0);
+    const personal=costs.filter(x=>{const p=x.paidBy??(x.source==='fund'?'fund':x.buyer);return p!=='fund'&&Number(p)===i;}).reduce((a,x)=>a+Number(x.amount||0),0);
+    const deposited=fundDep+personal;
+    const share=data.names.length?costTotal/data.names.length:0;
+    return {name,deposited,fundDep,personal,share,net:deposited-share};
+  });
+  const depositTotal=memberRows.reduce((a,r)=>a+r.deposited,0);
+  const through=data.tx.filter(x=>String(x.date||'')<=end);
+  const mainFund=through.filter(x=>x.type==='deposit').reduce((a,x)=>a+Number(x.amount||0),0)-through.filter(x=>x.type==='expense'&&(x.paidBy??(x.source==='fund'?'fund':x.buyer))==='fund').reduce((a,x)=>a+Number(x.amount||0),0);
+  return {start,end,label:`${displayDate(start)} to ${displayDate(end)}`,tx,deposits,costs,depositTotal,costTotal,memberRows,mainFund};
+}
+
+function downloadRangePDF(){
+  const s=rangeStatementData(),w=window.open('','_blank');
+  if(!w){alert('Please allow pop-ups in Chrome to download the PDF.');return;}
+  const depRows=(s.memberRows.map(r=>`<tr><td>${esc(r.name)}</td><td class="amt">${money(r.deposited)}</td><td class="amt ${r.net>=0?'positive':'negative'}">${r.net>=0?'+':'−'}${money(Math.abs(r.net))}</td></tr>`).join('') || '<tr><td colspan="3">No members</td></tr>') + `<tr class="grand"><th>Total</th><th class="amt">${money(s.depositTotal)}</th><th class="amt">—</th></tr>`;
+  let costRows='<tr><td colspan="4">No costs in this range</td></tr>';
+  if(s.costs.length){
+    const groups={};
+    s.costs.forEach(x=>{const d=x.date||'unknown';if(!groups[d])groups[d]=[];groups[d].push(x);});
+    const dates=Object.keys(groups).sort((a,b)=>String(a).localeCompare(String(b)));
+    costRows=dates.map(d=>{
+      const items=groups[d];
+      const dayTotal=items.reduce((a,x)=>a+Number(x.amount||0),0);
+      const lbl=d==='unknown'?'No Date':displayDate(d);
+      const rows=items.map(x=>{const payer=(x.paidBy??(x.source==='fund'?'fund':x.buyer));return `<tr><td>${esc(lbl)}</td><td>${payer==='fund'?'Main Fund':esc(data.names[payer]||'Person')}</td><td>${esc(x.item||'Cost')}</td><td class="amt">${money(x.amount)}</td></tr>`;}).join('');
+      return rows + `<tr style="background:#faf6ec;font-weight:bold"><td colspan="3" style="text-align:right">${esc(lbl)} — Day Total</td><td class="amt">${money(dayTotal)}</td></tr>`;
+    }).join('') + `<tr class="grand" style="background:#fdf8ec"><th colspan="3" style="text-align:right">Grand Total Cost (${esc(s.label)})</th><th class="amt">${money(s.costTotal)}</th></tr>`;
+  }
+  const diff=s.depositTotal-s.costTotal;
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>MY ROOM EXPENSE ${s.label}</title><style>
+  @page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;color:#171717;margin:0}
+  h1{text-align:center;margin:0 0 5px;font-size:22px}.month{text-align:center;margin-bottom:14px;color:#555}
+  h2{font-size:16px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid #b18a35}
+  .total{font-weight:bold;margin:7px 0 10px;font-size:13px}table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:16px}
+  th,td{border:1px solid #bbb;padding:6px;text-align:left}th{background:#eee}.amt{text-align:right;white-space:nowrap}
+  .day-total-row{background:linear-gradient(90deg,#fef3c7,#fde68a);color:#78350f;font-weight:bold;border-left:4px solid #b88a2e}
+  .day-total-row td{border-color:#e2c98d}
+  .summary{border:1px solid #777;padding:10px;margin-top:14px;font-weight:bold}.positive{color:#087c45}.negative{color:#bb2636}
+  .foot{margin-top:14px;text-align:center;color:#666;font-size:9px}
+  </style></head><body><h1>MY ROOM EXPENSE</h1><div class="month">Statement · ${esc(s.label)}</div>
+  <section><h2>Deposit Fund Summary · Member-wise</h2><div class="total">Total Deposited: ${money(s.depositTotal)} · Entries: ${s.deposits.length}</div>
+  <table><thead><tr><th>Member</th><th class="amt">Fund Deposit</th><th class="amt">Net Balance (+ / −)</th></tr></thead><tbody>${depRows}</tbody></table></section>
+  <section><h2>Cost History</h2><div class="total">Entries: ${s.costs.length}</div>
+  <table><thead><tr><th>Date</th><th>Paid By</th><th>Item</th><th>Amount</th></tr></thead><tbody>${costRows}</tbody></table></section>
+  <div class="summary">
+  <div style="margin-bottom:6px">Total Deposit: ${money(s.depositTotal)} &nbsp; | &nbsp; <b>Grand Total Cost (${esc(s.label)}): ${money(s.costTotal)}</b></div>
+  <div style="padding-top:6px;border-top:1px dashed #aaa;font-size:13px">
+    Total Calculation: ${money(s.depositTotal)} − ${money(s.costTotal)} = <span class="${diff>=0?'positive':'negative'}">${diff>=0?'':'−'}${money(Math.abs(diff))}</span>
+  </div>
+  <div style="margin-top:6px;font-size:11px;color:#444;font-weight:normal">Main Fund Balance through ${esc(s.label)}: <b>${money(s.mainFund)}</b></div>
+</div>
+  <div class="foot">MY ROOM EXPENSE · White &amp; Gold · Design by Mehebur Rahman</div><script>window.onload=()=>{setTimeout(()=>window.print(),300)};<\/script></body></html>`);
+  w.document.close();
+}
+
+function shareRangeWhatsApp(){
+  const s=rangeStatementData();
+  const lines=[`MY ROOM EXPENSE - Statement (${s.label})`,`DEPOSIT FUND SUMMARY`,`Total Deposited: ${money(s.depositTotal)}`];
+  s.memberRows.forEach(r=>lines.push(`${r.name}: Fund Deposit ${money(r.deposited)} | Net ${r.net>=0?'+':'−'}${money(Math.abs(r.net))}`));
+  lines.push('','COST HISTORY',`Grand Total Cost (${s.label}): ${money(s.costTotal)}`);
+  s.costs.forEach(x=>{const payer=(x.paidBy??(x.source==='fund'?'fund':x.buyer));lines.push(`${displayDate(x.date)} | Paid by ${payer==='fund'?'Main Fund':(data.names[payer]||'Person')} | ${x.item} | ${money(x.amount)}`);});
+  lines.push('','Total Deposit: '+money(s.depositTotal)+' | Grand Total Cost: '+money(s.costTotal),'Calculation: '+money(s.depositTotal)+' - '+money(s.costTotal)+' = '+money(s.depositTotal - s.costTotal));
+  location.href='https://wa.me/?text='+encodeURIComponent(lines.join('\n'));
+}
+
+
+const SETTING_PANELS=['setAdmin','setBackup','setPin','setUpi','setNames','setSync','setAccount'];
+function closeSettingPanels(){
+  const menu=document.getElementById('settingsMenu');
+  const sb=document.getElementById('settingsBackBtn');
+  const st=document.getElementById('settingsTitle');
+  if(menu) menu.classList.remove('hidden');
+  if(sb) sb.classList.remove('hidden');
+  if(st) st.classList.remove('hidden');
+  SETTING_PANELS.forEach(id=>{const el=document.getElementById(id);if(el) el.classList.add('hidden');});
+}
+function openSettingPanel(id){
+  const menu=document.getElementById('settingsMenu');
+  const sb=document.getElementById('settingsBackBtn');
+  const st=document.getElementById('settingsTitle');
+  if(menu) menu.classList.add('hidden');
+  if(sb) sb.classList.add('hidden');
+  if(st) st.classList.add('hidden');
+  SETTING_PANELS.forEach(pid=>{const el=document.getElementById(pid);if(el) el.classList.toggle('hidden',pid!==id);});
+}
+function tab(id){
+  ['dashboard','add','history','settings','friendHistory','appSettings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+  const hideTop=(id!=='dashboard');
+  const tc=document.getElementById('topCards');
+  const mn=document.getElementById('mainNav');
+  const mb=document.getElementById('menuToggleBtn');
+  if(tc) tc.classList.toggle('hidden',hideTop);
+  if(mn) mn.classList.toggle('hidden',hideTop);
+  if(mb){
+    const isSet=(id==='appSettings'||id==='history');
+    mb.style.background=isSet?'linear-gradient(135deg,#7c3aed,#8b5cf6)':'#fdf8ec';
+    mb.style.color=isSet?'#ffffff':'#7c3aed';
+    mb.style.borderColor=isSet?'#7c3aed':'#e2c98d';
+  }
+  if(id==='add')entryMode(addEntryMode);
+  if(id==='appSettings')closeSettingPanels();
+}
+
+document.getElementById('depositDate').value=today();
+document.getElementById('expenseDate').value=today();
+document.getElementById('statementMonth').value=today().slice(0,7);
+document.getElementById('rangeToDate').value=today();
+setLastNDays(5);
+
+function toggleStatementMode(){
+  const mode = document.getElementById('statementMode')?.value || 'monthly';
+  document.getElementById('monthlyStmtControls')?.classList.toggle('hidden', mode !== 'monthly');
+  document.getElementById('customStmtControls')?.classList.toggle('hidden', mode !== 'custom');
+  updateStatementPreview();
+}
+function downloadSelectedPDF(){
+  const mode = document.getElementById('statementMode')?.value || 'monthly';
+  if(mode === 'custom') downloadRangePDF();
+  else downloadMonthlyPDF();
+}
+function shareSelectedWhatsApp(){
+  const mode = document.getElementById('statementMode')?.value || 'monthly';
+  if(mode === 'custom') shareRangeWhatsApp();
+  else shareMonthlyWhatsApp();
+}
+document.getElementById('statementMonth').addEventListener('change',updateStatementPreview);
+
+
+
+const ACCOUNTS_KEY='my_room_expense_accounts_v1';
+const SESSION_KEY='my_room_expense_session_v1';
+
+function getAccounts(){
+  try{ return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'[]')||[]; }
+  catch(e){ return []; }
+}
+function saveAccounts(list){
+  localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(list));
+}
+function getSession(){
+  try{ return JSON.parse(localStorage.getItem(SESSION_KEY)||'null'); }
+  catch(e){ return null; }
+}
+function setSession(userObj){
+  if(userObj) localStorage.setItem(SESSION_KEY,JSON.stringify(userObj));
+  else localStorage.removeItem(SESSION_KEY);
+}
+
+function switchAuthTab(mode){
+  const isLogin=(mode==='login');
+  document.getElementById('authTabLogin').classList.toggle('active',isLogin);
+  document.getElementById('authTabCreate').classList.toggle('active',!isLogin);
+  document.getElementById('authLoginForm').classList.toggle('hidden',!isLogin);
+  document.getElementById('authCreateForm').classList.toggle('hidden',isLogin);
+  document.getElementById('loginErr').textContent='';
+  document.getElementById('regErr').textContent='';
+}
+
+function updateAccountUI(){
+  const sess=getSession();
+  const el=document.getElementById('loggedInUserInfo');
+  if(!el) return;
+  if(sess){
+    el.innerHTML=`Logged in as: <b>${esc(sess.name||sess.username)}</b> <span class="muted">(@${esc(sess.username)})</span>`;
+  } else {
+    el.textContent='Not logged in.';
+  }
+}
+
+function checkAuthOnLoad(){
+  const sess=getSession();
+  const overlay=document.getElementById('authOverlay');
+  if(!overlay) return;
+  if(sess && sess.username){
+    overlay.classList.add('hidden');
+    updateAccountUI();
+  } else {
+    const accounts=getAccounts();
+    overlay.classList.remove('hidden');
+    switchAuthTab(accounts.length?'login':'create');
+  }
+}
+
+function handleCreateAccount(){
+  const name=(document.getElementById('regName').value||'').trim();
+  const username=(document.getElementById('regUser').value||'').trim().toLowerCase();
+  const pass=(document.getElementById('regPass').value||'').trim();
+  const errEl=document.getElementById('regErr');
+  if(!name || !username || pass.length<4){
+    errEl.textContent='Name, Username aur kam se kam 4 character ka Password daalein.';
+    return;
+  }
+  const accounts=getAccounts();
+  if(accounts.some(a=>a.username===username)){
+    errEl.textContent='Ye Username pehle se maujood hai. Login karein ya dusra chunein.';
+    return;
+  }
+  const user={name,username,pass,createdAt:Date.now()};
+  accounts.push(user);
+  saveAccounts(accounts);
+  setSession({name,username,loggedInAt:Date.now()});
+  document.getElementById('authOverlay').classList.add('hidden');
+  updateAccountUI();
+}
+
+function handleLogin(){
+  const username=(document.getElementById('loginUser').value||'').trim().toLowerCase();
+  const pass=(document.getElementById('loginPass').value||'').trim();
+  const errEl=document.getElementById('loginErr');
+  if(!username || !pass){
+    errEl.textContent='Username aur Password dono daalein.';
+    return;
+  }
+  const accounts=getAccounts();
+  const found=accounts.find(a=>a.username===username && a.pass===pass);
+  if(!found){
+    errEl.textContent='Galat Username ya Password.';
+    return;
+  }
+  setSession({name:found.name,username:found.username,loggedInAt:Date.now()});
+  document.getElementById('authOverlay').classList.add('hidden');
+  updateAccountUI();
+}
+
+function logoutAccount(){
+  if(!confirm('Kya aap Log Out karna chahte hain?')) return;
+  setSession(null);
+  closeSettingPanels();
+  tab('dashboard');
+  checkAuthOnLoad();
+}
+
+checkAuthOnLoad();
+checkPinOnLoad();
+updateRoleUI();
+render();
+</script>
+</body>
+</html>
